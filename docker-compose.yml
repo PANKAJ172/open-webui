@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    ports:
+      - "3000:8080"
+    environment:
+      # - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      # For Linux, if above doesn't work, use:
+      - OLLAMA_BASE_URL=http://172.17.0.1:11434
+      # Or your specific host IP:
+      # - OLLAMA_BASE_URL=http://YOUR_HOST_IP:11434
+    volumes:
+      - open-webui:/app/backend/data
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  open-webui:
